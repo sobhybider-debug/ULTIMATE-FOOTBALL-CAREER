@@ -1,0 +1,6 @@
+{
+  "name": "Ultimate Football Career",
+  "description": "Professional 3D Football Career, Manager Simulation & Match Engine featuring Egyptian, Saudi, European & Moroccan leagues, realistic 3D stadiums, dynamic weather, transfers, and penalty shootouts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

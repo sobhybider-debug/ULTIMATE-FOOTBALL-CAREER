@@ -1,0 +1,118 @@
+import { FormationId, PositionCode } from '../types/football';
+
+export interface FormationSlot {
+  role: PositionCode;
+  x: number; // -1 (left wing) to +1 (right wing)
+  z: number; // -1 (own goal) to +1 (attack)
+}
+
+/**
+ * Coordinates assume team attacks toward +Z (positive Z).
+ * When rendering away team attacking toward -Z, x and z are mirrored.
+ */
+export const FORMATIONS: Record<FormationId, FormationSlot[]> = {
+  '4-3-3': [
+    { role: 'GK', x: 0, z: -0.92 },
+    { role: 'LB', x: -0.68, z: -0.62 },
+    { role: 'CB', x: -0.24, z: -0.68 },
+    { role: 'CB', x: 0.24, z: -0.68 },
+    { role: 'RB', x: 0.68, z: -0.62 },
+    { role: 'CDM', x: 0, z: -0.34 },
+    { role: 'CM', x: -0.42, z: -0.12 },
+    { role: 'CM', x: 0.42, z: -0.12 },
+    { role: 'LW', x: -0.66, z: 0.36 },
+    { role: 'ST', x: 0, z: 0.48 },
+    { role: 'RW', x: 0.66, z: 0.36 },
+  ],
+  '4-4-2': [
+    { role: 'GK', x: 0, z: -0.92 },
+    { role: 'LB', x: -0.68, z: -0.62 },
+    { role: 'CB', x: -0.24, z: -0.68 },
+    { role: 'CB', x: 0.24, z: -0.68 },
+    { role: 'RB', x: 0.68, z: -0.62 },
+    { role: 'LW', x: -0.68, z: -0.08 },
+    { role: 'CM', x: -0.24, z: -0.16 },
+    { role: 'CM', x: 0.24, z: -0.16 },
+    { role: 'RW', x: 0.68, z: -0.08 },
+    { role: 'ST', x: -0.24, z: 0.44 },
+    { role: 'ST', x: 0.24, z: 0.44 },
+  ],
+  '4-2-3-1': [
+    { role: 'GK', x: 0, z: -0.92 },
+    { role: 'LB', x: -0.68, z: -0.62 },
+    { role: 'CB', x: -0.24, z: -0.68 },
+    { role: 'CB', x: 0.24, z: -0.68 },
+    { role: 'RB', x: 0.68, z: -0.62 },
+    { role: 'CDM', x: -0.25, z: -0.32 },
+    { role: 'CDM', x: 0.25, z: -0.32 },
+    { role: 'LW', x: -0.62, z: 0.14 },
+    { role: 'CAM', x: 0, z: 0.16 },
+    { role: 'RW', x: 0.62, z: 0.14 },
+    { role: 'ST', x: 0, z: 0.50 },
+  ],
+  '3-5-2': [
+    { role: 'GK', x: 0, z: -0.92 },
+    { role: 'CB', x: -0.45, z: -0.66 },
+    { role: 'CB', x: 0, z: -0.70 },
+    { role: 'CB', x: 0.45, z: -0.66 },
+    { role: 'LB', x: -0.74, z: -0.10 },
+    { role: 'CDM', x: -0.26, z: -0.26 },
+    { role: 'CAM', x: 0, z: 0.08 },
+    { role: 'CDM', x: 0.26, z: -0.26 },
+    { role: 'RB', x: 0.74, z: -0.10 },
+    { role: 'ST', x: -0.24, z: 0.46 },
+    { role: 'ST', x: 0.24, z: 0.46 },
+  ],
+  '3-4-3': [
+    { role: 'GK', x: 0, z: -0.92 },
+    { role: 'CB', x: -0.44, z: -0.66 },
+    { role: 'CB', x: 0, z: -0.70 },
+    { role: 'CB', x: 0.44, z: -0.66 },
+    { role: 'LB', x: -0.70, z: -0.12 },
+    { role: 'CM', x: -0.24, z: -0.20 },
+    { role: 'CM', x: 0.24, z: -0.20 },
+    { role: 'RB', x: 0.70, z: -0.12 },
+    { role: 'LW', x: -0.62, z: 0.36 },
+    { role: 'ST', x: 0, z: 0.48 },
+    { role: 'RW', x: 0.62, z: 0.36 },
+  ],
+  '5-3-2': [
+    { role: 'GK', x: 0, z: -0.92 },
+    { role: 'LB', x: -0.74, z: -0.52 },
+    { role: 'CB', x: -0.36, z: -0.70 },
+    { role: 'CB', x: 0, z: -0.72 },
+    { role: 'CB', x: 0.36, z: -0.70 },
+    { role: 'RB', x: 0.74, z: -0.52 },
+    { role: 'CM', x: -0.36, z: -0.18 },
+    { role: 'CDM', x: 0, z: -0.26 },
+    { role: 'CM', x: 0.36, z: -0.18 },
+    { role: 'ST', x: -0.24, z: 0.44 },
+    { role: 'ST', x: 0.24, z: 0.44 },
+  ],
+  '4-1-4-1': [
+    { role: 'GK', x: 0, z: -0.92 },
+    { role: 'LB', x: -0.68, z: -0.62 },
+    { role: 'CB', x: -0.24, z: -0.68 },
+    { role: 'CB', x: 0.24, z: -0.68 },
+    { role: 'RB', x: 0.68, z: -0.62 },
+    { role: 'CDM', x: 0, z: -0.38 },
+    { role: 'LW', x: -0.66, z: 0.06 },
+    { role: 'CM', x: -0.24, z: 0.02 },
+    { role: 'CM', x: 0.24, z: 0.02 },
+    { role: 'RW', x: 0.66, z: 0.06 },
+    { role: 'ST', x: 0, z: 0.48 },
+  ],
+  '4-5-1': [
+    { role: 'GK', x: 0, z: -0.92 },
+    { role: 'LB', x: -0.68, z: -0.62 },
+    { role: 'CB', x: -0.24, z: -0.68 },
+    { role: 'CB', x: 0.24, z: -0.68 },
+    { role: 'RB', x: 0.68, z: -0.62 },
+    { role: 'LW', x: -0.68, z: -0.05 },
+    { role: 'CM', x: -0.32, z: -0.18 },
+    { role: 'CAM', x: 0, z: 0.08 },
+    { role: 'CM', x: 0.32, z: -0.18 },
+    { role: 'RW', x: 0.68, z: -0.05 },
+    { role: 'ST', x: 0, z: 0.48 },
+  ],
+};
